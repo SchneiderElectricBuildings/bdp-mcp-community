@@ -2,7 +2,7 @@
 
 This example adds a local greeting tool. It makes no BDP requests, so it can be
 built and tested without credentials. It is an exercise, not a tool shipped by
-the server. Start from the [README quick start](../README.md#quick-start).
+the server. Start from [Getting started](getting-started.md).
 
 ## Add a tool
 
@@ -95,7 +95,7 @@ For tools that access BDP, follow the existing registrations: receive the shared
 `BdpClient`, validate inputs, use the relevant client method and return MCP
 content. Mock HTTP in tests rather than contacting BDP. Classify effects
 accurately: `registerSafeTool` uses `readOnlyHint` and `destructiveHint` to
-enforce the [safety model](../README.md#safety-model); `openWorldHint`
+enforce the [safety model](safety.md); `openWorldHint`
 describes external interaction but is not a safety gate. Test write tools under
 each relevant policy and ensure omitted tools cannot be invoked. Do not bypass
 the wrapper with `server.registerTool`.

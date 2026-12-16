@@ -1,5 +1,5 @@
 {
-  "name": "@fboucher/bdp-mcp-community",
+  "name": "bdp-mcp-community",
   "version": "0.1.0",
   "private": true,
   "description": "Community MCP server for EcoStruxure Building Data Platform",
