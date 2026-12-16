@@ -82,40 +82,10 @@ The example URL is a placeholder, not a working BDP endpoint. Omit
 transport; client configuration formats and secret management may vary by
 client version.
 
-### npm / npx
-
-The proposed package name is `@fboucher/bdp-mcp-community`. Publication and
-availability are not verified; a maintainer must reserve the npm scope and
-configure publishing credentials before release. After publication, a client
-using an `mcpServers` configuration could use:
-
-```json
-{
-  "mcpServers": {
-    "bdp": {
-      "command": "npx",
-      "args": ["-y", "@fboucher/bdp-mcp-community"],
-      "env": {
-        "BDP_TENANT_ID": "<tenant-id>",
-        "BDP_CLIENT_ID": "<client-id>",
-        "BDP_CLIENT_SECRET": "<client-secret>",
-        "BDP_SCOPE": "<bdp-scope>"
-      }
-    }
-  }
-}
-```
-
-For VS Code, use the same definition under `servers` in `.vscode/mcp.json`
-and add `"type": "stdio"`. On Windows, clients that cannot resolve `npx` may
-need `npx.cmd`. Use client secret storage where available.
-
 ### Container hosting
 
-Build locally with `docker build -t bdp-mcp-community .`. The proposed release
-image name is `ghcr.io/fboucher/bdp-mcp-community:v<version>`; publication
-has not been verified. The image is configured to run as a non-root user and
-defaults to stdio. Attach stdin with `-i` and provide the required BDP variables
+From your clone, build the image with `docker build -t bdp-mcp-community .`.
+The image runs as a non-root user and defaults to stdio. Attach stdin with `-i` and provide the required BDP variables
 through a private env file:
 
 ```sh
@@ -139,15 +109,10 @@ credentials, and do not expose the port directly to untrusted networks.
 `.env.bdp` is ignored by Git and excluded from the Docker build context; keep
 the file private and never commit credentials.
 
-### Releasing
+### Updating
 
-The tag-triggered workflows publish only from `fboucher/bdp-mcp-community` and
-require a tag `v<version>` matching `package.json`. Before release, a maintainer
-must reserve the proposed npm scope (or update the package name), configure the
-`NPM_TOKEN` repository secret with an npm publishing credential, and ensure the
-workflow token can publish packages to GHCR. Verify the published package from a
-clean machine after the first release. No package or image is implied to exist
-until publication is confirmed.
+Pull the latest changes in your clone and run `npm ci` and
+`npm run build` again (or rebuild the image), then restart your MCP client.
 
 ## Environment reference
 
