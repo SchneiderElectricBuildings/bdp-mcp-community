@@ -1,6 +1,5 @@
 # BDP MCP community server
 
-[![CI](https://github.com/SchneiderElectricBuildings/bdp-mcp-community/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SchneiderElectricBuildings/bdp-mcp-community/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%E2%89%A522.13-339933?logo=nodedotjs&logoColor=white)](docs/getting-started.md#requirements)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
