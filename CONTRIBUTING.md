@@ -1,16 +1,60 @@
 # Contributing
 
-This is a public repository. Review all contributions, including tests, examples, documentation, logs and screenshots, before submitting them.
+Thanks for helping improve the BDP MCP community server. This is a public
+repository, so review everything you submit (code, tests, examples, docs, logs
+and screenshots) before opening a pull request.
 
-- Use fictional fixtures only, such as placeholder GUIDs and "Example Site". Do not include real customer, site or tenant data.
-- Write tool descriptions from scratch; do not copy them from product documentation.
-- Never commit credentials, tokens, internal hostnames or non-public URLs. Use placeholders in examples and environment variables for local secrets.
-- Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue or pull request.
+## Ground rules
 
-Describe the change and its intended behavior in your pull request. Add or update focused tests for behavior changes and run the relevant checks available in the repository. Do not run live tests against production or include real data in test results.
+- Use fictional fixtures only, such as placeholder GUIDs and "Example Site".
+  Never include real customer, site or tenant data.
+- Never commit credentials, tokens, internal hostnames or non-public URLs. Use
+  placeholders in examples and environment variables for local secrets.
+- Write tool descriptions in your own words; do not copy them from product
+  documentation.
+- Report security vulnerabilities privately as described in
+  [SECURITY.md](SECURITY.md), not in a public issue or pull request.
 
-The live BDP smoke tests are excluded from public CI and are skipped unless all of the following are true: `BDP_LIVE_SMOKE=1`, credentials are provided through `BDP_TENANT_ID`, `BDP_CLIENT_ID`, `BDP_CLIENT_SECRET`, and `BDP_SCOPE`, `BDP_BASE_URL` is explicitly set to `https://ecostruxure-building-platform-api-uat.se.app`, and `BDP_LIVE_SMOKE_CONFIRM_NON_PROD=I_CONFIRM_UAT_ONLY`. Set these values only after a human has confirmed the credentials and target are for the non-production UAT environment. The suite only lists one site and executes a GraphQL query; it never runs against production or performs writes.
+## Making a change
 
-Run it locally with `npm test -- test/live-smoke.test.ts`. Do not add these credentials or confirmation variables to CI, repository files, or test output. The suite is also disabled whenever `CI` or `GITHUB_ACTIONS` is set.
+1. Fork the repository and branch from `dev`.
+2. Make your change. To add or change a tool, follow
+   [Adding a tool](docs/adding-a-tool.md).
+3. Add or update focused tests for any behaviour change.
+4. Run the checks:
 
-The existing MIT license file does not establish legal approval for this repository. Written approval remains outstanding in [issue #3](https://github.com/fboucher/bdp-mcp-community/issues/3).
+   ```sh
+   npm run lint
+   npm run typecheck
+   npm test
+   npm run build
+   ```
+
+5. Open a pull request against `dev` describing the change and its intended
+   behaviour.
+
+The default tests use fictional data and mocked HTTP and need no BDP
+credentials.
+
+## Live smoke tests (optional)
+
+`test/live-smoke.test.ts` calls the real non-production (UAT) BDP API. It only
+lists one site and runs one GraphQL query; it never writes and never targets
+production. It is skipped unless **all** of these are set:
+
+| Variable | Value |
+| --- | --- |
+| `BDP_LIVE_SMOKE` | `1` |
+| `BDP_TENANT_ID`, `BDP_CLIENT_ID`, `BDP_CLIENT_SECRET`, `BDP_SCOPE` | UAT credentials |
+| `BDP_BASE_URL` | `https://ecostruxure-building-platform-api-uat.se.app` |
+| `BDP_LIVE_SMOKE_CONFIRM_NON_PROD` | `I_CONFIRM_UAT_ONLY` |
+
+Set these only after confirming the credentials are for UAT, then run
+`npm test -- test/live-smoke.test.ts`. The suite is disabled whenever `CI` or
+`GITHUB_ACTIONS` is set. Never add these values to CI, repository files or test
+output.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). By contributing, you
+agree that your contributions are licensed under the same terms.
