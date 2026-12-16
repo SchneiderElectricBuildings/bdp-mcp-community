@@ -21,20 +21,55 @@ and screenshots) before opening a pull request.
 2. Make your change. To add or change a tool, follow
    [Adding a tool](docs/adding-a-tool.md).
 3. Add or update focused tests for any behaviour change.
-4. Run the checks:
+4. Run the [checks](#checks).
+5. Open a pull request against `dev` and fill in the template's checklist.
 
-   ```sh
-   npm run lint
-   npm run typecheck
-   npm test
-   npm run build
-   ```
+## Checks
 
-5. Open a pull request against `dev` describing the change and its intended
-   behaviour.
+This repository has no automated CI, so every pull request relies on these
+checks being run by hand, first by the author and again by the reviewer.
 
-The default tests use fictional data and mocked HTTP and need no BDP
-credentials.
+```sh
+npm run check
+```
+
+This runs lint, typecheck, the test suite, the build, and a stdio smoke test
+that starts `dist/index.js`, connects as an MCP client and lists the tools.
+The tests use fictional data and mocked HTTP and need no BDP credentials.
+
+**Secret scan.** Install [gitleaks](https://github.com/gitleaks/gitleaks) and
+run it from the repository root before pushing:
+
+```sh
+gitleaks git --redact .
+```
+
+It scans the whole Git history. Known false positives are listed in
+`.gitleaksignore`.
+
+**Container check.** Only needed if you change the `Dockerfile` or HTTP mode.
+With Docker running:
+
+```sh
+docker build -t bdp-mcp-smoke .
+docker run --rm --entrypoint id bdp-mcp-smoke -u   # must not print 0 (root)
+node scripts/smoke-stdio.mjs docker run --rm -i \
+  -e BDP_TENANT_ID -e BDP_CLIENT_ID -e BDP_CLIENT_SECRET -e BDP_SCOPE \
+  -e MCP_TRANSPORT bdp-mcp-smoke
+```
+
+Then start it in HTTP mode with placeholder values, and check that
+`GET /health` answers and that `POST /mcp` without the token returns 401:
+
+```sh
+docker run --rm -p 127.0.0.1:3000:3000 \
+  -e BDP_TENANT_ID=example-tenant -e BDP_CLIENT_ID=example-client \
+  -e BDP_CLIENT_SECRET=example-secret -e BDP_SCOPE=example-scope \
+  -e MCP_TRANSPORT=http -e MCP_HTTP_HOST=0.0.0.0 \
+  -e MCP_AUTH_TOKEN=example-token bdp-mcp-smoke
+curl http://127.0.0.1:3000/health
+curl -s -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:3000/mcp
+```
 
 ## Live smoke tests (optional)
 
