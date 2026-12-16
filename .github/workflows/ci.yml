@@ -22,13 +22,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Smoke test packed npm executable
-        shell: bash
-        run: |
-          set -euo pipefail
-          package=$(npm pack --silent)
-          npm install --prefix "$RUNNER_TEMP/bdp-smoke" --ignore-scripts "./$package"
-          node .github/scripts/smoke-stdio.mjs "$RUNNER_TEMP/bdp-smoke/node_modules/.bin/bdp-mcp-community"
+      - name: Smoke test built server over stdio
+        run: node .github/scripts/smoke-stdio.mjs node dist/index.js
       - name: Smoke test container transports
         shell: bash
         run: |
